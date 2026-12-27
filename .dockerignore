@@ -1,0 +1,7 @@
+data/raw/*
+data/lakehouse/*
+data/quarantine/*
+__pycache__/
+*.pyc
+.git/
+.venv/

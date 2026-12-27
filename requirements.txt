@@ -1,0 +1,8 @@
+streamlit
+duckdb
+pyyaml
+pandas
+plotly
+pydantic
+pyarrow
+matplotlib
