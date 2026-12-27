@@ -1,6 +1,7 @@
 import os
 import tempfile
 import time
+import urllib.request
 import duckdb
 import pandas as pd
 import plotly.express as px
@@ -10,6 +11,7 @@ import yaml
 st.set_page_config(page_title="Universal Shift-Left Data Contract Gatekeeper", layout="wide")
 
 DEFAULT_RAW = "data/raw/yellow_tripdata_2025-03.parquet"
+NYC_TLC_URL = "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-03.parquet"
 DEFAULT_CONTRACT = "contracts/tlc_yellow_v1.yaml"
 BENCHMARK_CSV = "results/benchmark_metrics.csv"
 
@@ -64,11 +66,12 @@ if source_mode == "Upload any file (CSV / Parquet / JSON)":
         active_file_path = save_uploaded_file(uploaded_data)
         active_file_label = uploaded_data.name
 else:
-    if os.path.exists(DEFAULT_RAW):
-        active_file_path = DEFAULT_RAW
-        active_file_label = "yellow_tripdata_2025-03.parquet"
-    else:
-        st.sidebar.error(f"Default file not found at `{DEFAULT_RAW}`.")
+    if not os.path.exists(DEFAULT_RAW):
+        os.makedirs(os.path.dirname(DEFAULT_RAW), exist_ok=True)
+        with st.sidebar.status("Downloading default NYC TLC dataset (66.7 MB)...", expanded=False):
+            urllib.request.urlretrieve(NYC_TLC_URL, DEFAULT_RAW)
+    active_file_path = DEFAULT_RAW
+    active_file_label = "yellow_tripdata_2025-03.parquet"
 
 if not active_file_path:
     st.info("Upload a **CSV, Parquet, or JSON** file in the left sidebar (or switch to the default NYC TLC dataset) to begin validation.")
@@ -137,13 +140,13 @@ st.sidebar.header("4. Quality Rules")
 non_null_cols = st.sidebar.multiselect(
     "Must NOT be NULL:",
     options=raw_cols,
-    default=[]
+    default=raw_cols if contract_mode == "Auto-generate from this file" else []
 )
 numeric_cols = [c for c, t in schema_map.items() if any(k in t.upper() for k in ("INT", "DOUBLE", "FLOAT", "DECIMAL", "BIGINT"))]
 non_neg_cols = st.sidebar.multiselect(
     "Must be >= 0 (no negatives):",
     options=numeric_cols,
-    default=[]
+    default=numeric_cols if contract_mode == "Auto-generate from this file" else []
 )
 
 # Build dynamic SQL CASE WHEN expression
