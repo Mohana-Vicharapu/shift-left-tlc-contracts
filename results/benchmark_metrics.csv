@@ -1,0 +1,7 @@
+engine,rows,avg_elapsed_sec,throughput_rows_per_sec,speedup_vs_pydantic
+duckdb,10000,0.0414,241546.0,3.12
+pydantic,10000,0.1293,77340.0,1.0
+duckdb,100000,0.0813,1230012.0,17.73
+pydantic,100000,1.4413,69382.0,1.0
+duckdb,500000,0.1847,2707093.0,35.27
+pydantic,500000,6.5138,76760.0,1.0

@@ -1,0 +1,23 @@
+contract_name: nyc_tlc_yellow
+version: "1.0.0"
+owner: data-platform-team
+schema_policy: warn_extra_columns  # Detect new upstream columns like cbd_congestion_fee
+required_columns:
+  - VendorID
+  - tpep_pickup_datetime
+  - tpep_dropoff_datetime
+  - passenger_count
+  - trip_distance
+  - RatecodeID
+  - PULocationID
+  - DOLocationID
+  - payment_type
+  - fare_amount
+  - total_amount
+rules:
+  valid_vendor_ids: [1, 2, 6, 7]
+  valid_rate_codes: [1, 2, 3, 4, 5, 6]     # 99 = Null/unknown -> quarantine
+  valid_payment_types: [0, 1, 2, 3, 4, 5, 6]
+  min_fare_amount: 0.01
+  min_trip_distance: 0.01
+  min_passenger_count: 1
