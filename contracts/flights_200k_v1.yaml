@@ -1,0 +1,16 @@
+contract_name: flights_200k
+version: "1.0.0"
+owner: data-platform-team
+description: Baseline quality contract for UW Mosaic Flights 200k demo dataset.
+required_columns:
+  - delay
+  - distance
+  - time
+rules:
+  non_null:
+    - delay
+    - distance
+    - time
+  min_distance: 1
+  min_time: 0
+  max_time: 24

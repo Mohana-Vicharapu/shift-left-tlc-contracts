@@ -1,0 +1,18 @@
+contract_name: ldbc_snb_comment
+version: "1.0.0"
+owner: data-platform-team
+description: Contract for LDBC SNB Comment social-graph records.
+required_columns:
+  - id
+  - creationDate
+  - locationIP
+  - browserUsed
+  - content
+  - length
+rules:
+  non_null:
+    - id
+    - creationDate
+    - content
+  non_negative:
+    - length

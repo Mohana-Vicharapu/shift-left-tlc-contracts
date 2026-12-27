@@ -1,0 +1,13 @@
+contract_name: dutch_train_services
+version: "1.0.0"
+owner: data-platform-team
+description: Time-series contract for Dutch railway stop records (Rijden de Treinen).
+required_columns:
+  - departure_time
+  - station_name
+  - type
+rules:
+  non_null:
+    - departure_time
+    - station_name
+    - type

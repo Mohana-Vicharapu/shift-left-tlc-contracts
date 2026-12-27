@@ -1,0 +1,21 @@
+contract_name: synthetic_dirty_orders
+version: "1.0.0"
+owner: data-platform-team
+description: Late-file CSV type-corruption & anomaly stress test (100k rows).
+required_columns:
+  - order_id
+  - customer_name
+  - qty
+  - unit_price
+  - status
+rules:
+  non_null:
+    - order_id
+    - customer_name
+    - qty
+    - unit_price
+    - status
+  non_negative:
+    - unit_price
+  integer_cast:
+    - qty

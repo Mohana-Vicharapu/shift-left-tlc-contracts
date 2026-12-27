@@ -1,0 +1,22 @@
+contract_name: flights_10m
+version: "1.0.0"
+owner: data-platform-team
+description: High-volume validation contract for 10M US domestic flights.
+required_columns:
+  - FL_DATE
+  - DEP_DELAY
+  - ARR_DELAY
+  - AIR_TIME
+  - DISTANCE
+  - DEP_TIME
+  - ARR_TIME
+rules:
+  non_null:
+    - FL_DATE
+    - DISTANCE
+  min_distance: 1
+  min_air_time: 1
+  min_dep_time: 0
+  max_dep_time: 2400
+  min_arr_time: 0
+  max_arr_time: 2400

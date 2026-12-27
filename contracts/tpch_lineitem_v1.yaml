@@ -1,0 +1,29 @@
+contract_name: tpch_lineitem
+version: "1.0.0"
+owner: data-platform-team
+description: Standard TPC-H lineitem decision-support quality contract (SF0.1 / SF1).
+required_columns:
+  - l_orderkey
+  - l_partkey
+  - l_suppkey
+  - l_quantity
+  - l_extendedprice
+  - l_discount
+  - l_tax
+  - l_shipdate
+  - l_receiptdate
+rules:
+  non_null:
+    - l_orderkey
+    - l_quantity
+    - l_extendedprice
+    - l_shipdate
+    - l_receiptdate
+  non_negative:
+    - l_quantity
+    - l_extendedprice
+    - l_discount
+    - l_tax
+  ranges:
+    l_discount: [0.0, 0.10]
+    l_tax: [0.0, 0.08]

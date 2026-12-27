@@ -1,0 +1,23 @@
+contract_name: nyc_green_taxi
+version: "1.0.0"
+owner: data-platform-team
+description: Contract for NYC TLC Green Taxi trip records.
+required_columns:
+  - VendorID
+  - lpep_pickup_datetime
+  - lpep_dropoff_datetime
+  - passenger_count
+  - trip_distance
+  - RatecodeID
+  - fare_amount
+  - total_amount
+rules:
+  non_null:
+    - lpep_pickup_datetime
+    - lpep_dropoff_datetime
+    - fare_amount
+    - trip_distance
+  min_fare_amount: 0.01
+  min_trip_distance: 0.01
+  min_passenger_count: 1
+  valid_rate_codes: [1, 2, 3, 4, 5, 6]

@@ -1,0 +1,14 @@
+contract_name: custom_dataset
+version: "1.0.0"
+owner: your-team-name
+description: Edit required_columns and rules to match your custom dataset.
+required_columns:
+  - id
+  - created_at
+  - amount
+rules:
+  non_null:
+    - id
+    - created_at
+  non_negative:
+    - amount

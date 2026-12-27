@@ -1,0 +1,14 @@
+contract_name: hf_dolly_15k
+version: "1.0.0"
+owner: data-platform-team
+description: Contract for ML/NLP instruction-tuning dataset (Hugging Face Parquet).
+required_columns:
+  - instruction
+  - context
+  - response
+  - category
+rules:
+  non_null:
+    - instruction
+    - response
+    - category
