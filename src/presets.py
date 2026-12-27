@@ -43,21 +43,13 @@ PRESETS = {
         "local_path": "data/raw/synthetic_dirty_orders.csv",
         "contract_path": "contracts/dirty_csv_v1.yaml",
     },
-    "Hugging Face Dolly 15k (NLP Parquet)": {
+    "Hugging Face Dolly 15k (NLP JSONL)": {
         "key": "hf_dolly_15k",
         "kind": "url",
-        "filename": "databricks_dolly_15k.parquet",
-        "local_path": "data/raw/databricks_dolly_15k.parquet",
-        "url": "https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/main/train-00000-of-00001.parquet",
+        "filename": "databricks-dolly-15k.jsonl",
+        "local_path": "data/raw/databricks-dolly-15k.jsonl",
+        "url": "https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/main/databricks-dolly-15k.jsonl",
         "contract_path": "contracts/hf_dolly_v1.yaml",
-    },
-    "LDBC SNB Comment (Social Graph — Custom Upload)": {
-        "key": "ldbc_comment",
-        "kind": "url",
-        "filename": "ldbc_comment.parquet",
-        "local_path": "data/raw/ldbc_comment.parquet",
-        "url": "https://blobs.duckdb.org/data/ldbc-sf0.1-comment.parquet",
-        "contract_path": "contracts/ldbc_comment_v1.yaml",
     },
     "⚠️ Flights 10M (Heavy Stress Test — 10M rows)": {
         "key": "flights_10m",
@@ -90,7 +82,6 @@ def _generate_dirty_csv(path: str, n_rows: int = 100_000) -> None:
             price = f"{random.uniform(5.0, 250.0):.2f}"
             status = random.choice(["PAID", "SHIPPED", "PENDING"])
 
-            # Inject late-file corruption after row 25,000
             if i > 25_000 and i % 197 == 0:
                 qty = random.choice(["two", "N/A", "err"])
             if i % 311 == 0:
@@ -117,10 +108,22 @@ def ensure_preset_ready(preset_name: str) -> str:
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         kind = info["kind"]
-        if kind == "url":
-            urllib.request.urlretrieve(info["url"], path)
-        elif kind == "dirty_csv":
-            _generate_dirty_csv(path)
-        elif kind == "tpch":
-            _generate_tpch_lineitem(path, sf=info.get("sf", 0.1))
+        try:
+            if kind == "url":
+                req = urllib.request.Request(
+                    info["url"],
+                    headers={"User-Agent": "Mozilla/5.0"}
+                )
+                with urllib.request.urlopen(req, timeout=60) as resp, open(path, "wb") as out:
+                    out.write(resp.read())
+            elif kind == "dirty_csv":
+                _generate_dirty_csv(path)
+            elif kind == "tpch":
+                _generate_tpch_lineitem(path, sf=info.get("sf", 0.1))
+        except Exception as e:
+            if os.path.exists(path):
+                os.remove(path)
+            raise RuntimeError(
+                f"Could not fetch {info['filename']} ({e}). Try uploading the file manually."
+            )
     return path
