@@ -2,6 +2,7 @@
 
 A high-performance, multi-dataset **shift-left data quality gatekeeper** built with **DuckDB**, **Pydantic**, and **Streamlit**. It validates incoming **Parquet, CSV, and JSONL** datasets against declarative **YAML data contracts** before they reach downstream analytics or ML pipelines—automatically isolating malformed rows into a quarantine sink while preserving clean records with zero silent failures.
 
+Checkout my project here: [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://shift-left-tlc-contracts-zvpgvdgyghjyybmfdja3xm.streamlit.app/)
 ---
 
 ## Key Features
